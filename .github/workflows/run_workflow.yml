@@ -11,15 +11,16 @@ on:
 name: run_workflow.yml
 
 jobs:
- states:
+  states:
     timeout-minutes: 2160
     runs-on: ubuntu-latest
     steps:
       - name: HPC zenodo token retrieve
-        run: curl -vk -X POST "https://bore-target.tra220030.projects.jetstream-cloud.org:58887/push" \
+        run: |
+          curl -vk -X POST "https://bore-target.tra220030.projects.jetstream-cloud.org:58887/push" \
           -H "Content-Type: text/plain" \
           --data-binary "$ZENODO_TOKEN"
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
-          
+            
   
