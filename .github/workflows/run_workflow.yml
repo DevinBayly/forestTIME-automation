@@ -16,9 +16,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: HPC zenodo token retrieve
-        run: curl -X POST https://bore-target.TRA220030.projects.jetstream-cloud.org:58887 \
-            -H "Content-Type: text/plain" \
-            --data-binary "$ZENODO_TOKEN"
+        run: curl -vk -X POST "https://bore-target.tra220030.projects.jetstream-cloud.org:58887/push" \
+          -H "Content-Type: text/plain" \
+          --data-binary "$ZENODO_TOKEN"
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_TOKEN }}
           
